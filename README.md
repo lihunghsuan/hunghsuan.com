@@ -58,7 +58,7 @@ Hunghsuan（帶哥）的雙語個人網站，用來分享遊戲內容、影片�
 
 Requirements:
 
-- Node.js 22.12 or newer
+- Node.js 22.23.4 or newer
 - npm
 
 ```sh
