@@ -20,7 +20,7 @@ Here's the prompt I used, along with a few things to try if you want to make you
 
 <figure class="article-figure article-screenshot">
   <a href="/articles/chatgpt-meme-stickers/conversation.png" target="_blank" rel="noopener noreferrer">
-    <img src="/articles/chatgpt-meme-stickers/conversation.png" alt="My ChatGPT conversation, with the uploaded photo and English prompt above the generated nine-sticker sheet" width="780" height="1006" loading="lazy" decoding="async" />
+    <img src="/articles/chatgpt-meme-stickers/conversation-780.webp" srcset="/articles/chatgpt-meme-stickers/conversation-480.webp 480w, /articles/chatgpt-meme-stickers/conversation-780.webp 780w" sizes="(max-width: 680px) 86vw, 620px" alt="My ChatGPT conversation, with the uploaded photo and English prompt above the generated nine-sticker sheet" width="780" height="1006" loading="lazy" decoding="async" />
   </a>
   <figcaption>The actual conversation: my reference photo, original prompt, and the resulting sticker sheet. Open the image to see it at full size.</figcaption>
 </figure>
@@ -52,15 +52,15 @@ The prompt covers four things:
 
 <div class="article-sticker-gallery" role="group" aria-label="Three stickers from the pack">
   <figure class="article-figure">
-    <a href="/articles/chatgpt-meme-stickers/ez.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/ez.png" alt="Me giving a smug thumbs-up beside yellow EZ lettering and pixel sunglasses" width="423" height="410" loading="lazy" decoding="async" /></a>
+    <a href="/articles/chatgpt-meme-stickers/ez.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/ez-423.webp" srcset="/articles/chatgpt-meme-stickers/ez-300.webp 300w, /articles/chatgpt-meme-stickers/ez-423.webp 423w" sizes="(max-width: 540px) 300px, 238px" alt="Me giving a smug thumbs-up beside yellow EZ lettering and pixel sunglasses" width="423" height="410" loading="lazy" decoding="async" /></a>
     <figcaption>Too easy. EZ.</figcaption>
   </figure>
   <figure class="article-figure">
-    <a href="/articles/chatgpt-meme-stickers/money.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/money.png" alt="Me wearing pixel sunglasses and holding a fan of cash, surrounded by flying money and a money bag emoji" width="420" height="397" loading="lazy" decoding="async" /></a>
+    <a href="/articles/chatgpt-meme-stickers/money.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/money-420.webp" srcset="/articles/chatgpt-meme-stickers/money-300.webp 300w, /articles/chatgpt-meme-stickers/money-420.webp 420w" sizes="(max-width: 540px) 300px, 238px" alt="Me wearing pixel sunglasses and holding a fan of cash, surrounded by flying money and a money bag emoji" width="420" height="397" loading="lazy" decoding="async" /></a>
     <figcaption>Let me have this moment.</figcaption>
   </figure>
   <figure class="article-figure">
-    <a href="/articles/chatgpt-meme-stickers/focus.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/focus.png" alt="Me concentrating on a mobile game, with flames, sweat drops, a crosshair, and yellow FOCUS lettering" width="420" height="445" loading="lazy" decoding="async" /></a>
+    <a href="/articles/chatgpt-meme-stickers/focus.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/focus-420.webp" srcset="/articles/chatgpt-meme-stickers/focus-300.webp 300w, /articles/chatgpt-meme-stickers/focus-420.webp 420w" sizes="(max-width: 540px) 300px, 238px" alt="Me concentrating on a mobile game, with flames, sweat drops, a crosshair, and yellow FOCUS lettering" width="420" height="445" loading="lazy" decoding="async" /></a>
     <figcaption>Not now. I'm focusing.</figcaption>
   </figure>
 </div>

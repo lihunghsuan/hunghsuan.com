@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sections = headings.filter((heading) => heading.depth === 2);
 const { data } = entry;
 const isZh = data.lang === 'zh';
 const t = (zh: string, en: string) => (isZh ? zh : en);
@@ -78,6 +79,16 @@ const dateFormatter = new Intl.DateTimeFormat(isZh ? 'zh-TW' : 'en-US', {
 			</header>
 
 			<div class="article-body">
+				{sections.length >= 3 && (
+					<nav class="article-toc" aria-label={t('文章目錄', 'Table of contents')}>
+						<details>
+							<summary>{t('文章目錄', 'Table of contents')}</summary>
+							<ul>
+								{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+							</ul>
+						</details>
+					</nav>
+				)}
 				<Content />
 			</div>
 		</article>
@@ -167,6 +178,15 @@ const dateFormatter = new Intl.DateTimeFormat(isZh ? 'zh-TW' : 'en-US', {
 		font-size: clamp(1.06rem, 1.5vw, 1.22rem);
 		line-height: 1.9;
 	}
+
+	.article-toc {
+		border-block: 1px solid var(--line);
+		padding-block: 0.75rem;
+		font-family: var(--sans);
+	}
+	.article-toc summary { cursor: pointer; font-weight: 750; }
+	.article-toc a { display: inline-block; padding-block: 0.2em; }
+	.article-body :global(h2) { scroll-margin-top: 1rem; }
 
 	.article-body :global(h2),
 	.article-body :global(h3) {

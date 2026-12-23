@@ -57,7 +57,10 @@ const contentCards = [
 		descriptionEn: 'Notes on PUBG MOBILE and Delta Force tactics and matches—from a player who also works in games.',
 		statusZh: '遊戲從業者・玩家',
 		statusEn: 'GAMES INDUSTRY · PLAYER',
-		links: [],
+		links: [
+			{ label: t('閱讀 iPad 設定指南', 'Read the iPad settings guide'), url: `/${lang}/articles/delta-force-mobile-settings/` },
+			{ label: t('看實測影片', 'Watch the walkthrough'), url: 'https://www.youtube.com/watch?v=bBjU7fhpZE8' },
+		],
 	},
 	{
 		index: '02',
@@ -422,10 +425,10 @@ const featuredVideos = [
 														<a
 															class="card-link"
 															href={link.url}
-															target="_blank"
-															rel="noreferrer"
+															target={link.url.startsWith('/') ? undefined : '_blank'}
+															rel={link.url.startsWith('/') ? undefined : 'noreferrer'}
 														>
-															{link.label} ↗
+															{link.label} {link.url.startsWith('/') ? '→' : '↗'}
 														</a>
 													))}
 												</div>

@@ -20,7 +20,7 @@ featured: false
 
 <figure class="article-figure article-screenshot">
   <a href="/articles/chatgpt-meme-stickers/conversation.png" target="_blank" rel="noopener noreferrer">
-    <img src="/articles/chatgpt-meme-stickers/conversation.png" alt="ChatGPT 對話截圖：上方是我上傳的照片與英文提示詞，下方是生成的九宮格表情包" width="780" height="1006" loading="lazy" decoding="async" />
+    <img src="/articles/chatgpt-meme-stickers/conversation-780.webp" srcset="/articles/chatgpt-meme-stickers/conversation-480.webp 480w, /articles/chatgpt-meme-stickers/conversation-780.webp 780w" sizes="(max-width: 680px) 86vw, 620px" alt="ChatGPT 對話截圖：上方是我上傳的照片與英文提示詞，下方是生成的九宮格表情包" width="780" height="1006" loading="lazy" decoding="async" />
   </a>
   <figcaption>這次的實際對話：參考照片、原版提示詞與生成的九宮格。點圖可查看原始尺寸。</figcaption>
 </figure>
@@ -52,15 +52,15 @@ Create a single square(1:1) transparent sticker sheet with nine distinct sticker
 
 <div class="article-sticker-gallery" role="group" aria-label="三張生成的表情包">
   <figure class="article-figure">
-    <a href="/articles/chatgpt-meme-stickers/ez.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/ez.png" alt="我伸出拇指、露出得意表情，旁邊配上 EZ 字樣和像素墨鏡" width="423" height="410" loading="lazy" decoding="async" /></a>
+    <a href="/articles/chatgpt-meme-stickers/ez.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/ez-423.webp" srcset="/articles/chatgpt-meme-stickers/ez-300.webp 300w, /articles/chatgpt-meme-stickers/ez-423.webp 423w" sizes="(max-width: 540px) 300px, 238px" alt="我伸出拇指、露出得意表情，旁邊配上 EZ 字樣和像素墨鏡" width="423" height="410" loading="lazy" decoding="async" /></a>
     <figcaption>輕輕鬆鬆，EZ。</figcaption>
   </figure>
   <figure class="article-figure">
-    <a href="/articles/chatgpt-meme-stickers/money.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/money.png" alt="我戴著像素墨鏡，拿著一疊鈔票，周圍飄著鈔票和錢袋 emoji" width="420" height="397" loading="lazy" decoding="async" /></a>
+    <a href="/articles/chatgpt-meme-stickers/money.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/money-420.webp" srcset="/articles/chatgpt-meme-stickers/money-300.webp 300w, /articles/chatgpt-meme-stickers/money-420.webp 420w" sizes="(max-width: 540px) 300px, 238px" alt="我戴著像素墨鏡，拿著一疊鈔票，周圍飄著鈔票和錢袋 emoji" width="420" height="397" loading="lazy" decoding="async" /></a>
     <figcaption>先讓我得意一下。</figcaption>
   </figure>
   <figure class="article-figure">
-    <a href="/articles/chatgpt-meme-stickers/focus.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/focus.png" alt="我拿著手機專心打遊戲，搭配火焰、汗滴、準星與 FOCUS 字樣" width="420" height="445" loading="lazy" decoding="async" /></a>
+    <a href="/articles/chatgpt-meme-stickers/focus.png" target="_blank" rel="noopener noreferrer"><img src="/articles/chatgpt-meme-stickers/focus-420.webp" srcset="/articles/chatgpt-meme-stickers/focus-300.webp 300w, /articles/chatgpt-meme-stickers/focus-420.webp 420w" sizes="(max-width: 540px) 300px, 238px" alt="我拿著手機專心打遊戲，搭配火焰、汗滴、準星與 FOCUS 字樣" width="420" height="445" loading="lazy" decoding="async" /></a>
     <figcaption>別打擾，我在專心。</figcaption>
   </figure>
 </div>

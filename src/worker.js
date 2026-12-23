@@ -73,6 +73,28 @@ function createRedirect(url, status, extraHeaders = {}) {
 	return new Response(null, { status, headers });
 }
 
+function notFoundPage(request, pathname) {
+	const lang = pathname.match(/^\/(zh|en)(?:\/|$)/)?.[1] ?? getPreferredLanguage(request);
+	const isZh = lang === 'zh';
+	const heading = isZh ? '找不到這個頁面' : 'Page not found';
+	const html = `<!doctype html>
+<html lang="${isZh ? 'zh-Hant' : 'en'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · ${heading} — Hunghsuan</title><meta name="robots" content="noindex">
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: light-dark(#f1eee5,#101713); color: light-dark(#15251c,#f1eee5); font-family: system-ui,sans-serif; }
+main { width: min(36rem,85vw); } p { font-weight: 650; } h1 { font-size: clamp(2.5rem,8vw,5rem); line-height: 1.05; }
+nav { display: flex; gap: 1.5rem; flex-wrap: wrap; } a { color: inherit; padding-block: .5rem; text-underline-offset: .3em; }
+</style></head><body><main><p>HUNGHSUAN / 404</p><h1>${heading}</h1><nav>
+<a href="/${lang}/articles/">${isZh ? '回文章列表' : 'Browse articles'}</a>
+<a href="/${lang}/">${isZh ? '回首頁' : 'Go home'}</a></nav></main></body></html>`;
+	return new Response(request.method === 'HEAD' ? null : html, {
+		status: 404,
+		headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+	});
+}
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -97,6 +119,12 @@ export default {
 		}
 
 		const response = await env.ASSETS.fetch(request);
+		const acceptsHtml = (request.headers.get('Accept') ?? '*/*').split(',').some(
+			(type) => ['text/html', '*/*'].includes(type.trim().split(';')[0]),
+		);
+		if (response.status === 404 && acceptsHtml && !/\.[^/]+$/.test(url.pathname)) {
+			return addSecurityHeaders(notFoundPage(request, url.pathname), url.pathname);
+		}
 		return addSecurityHeaders(response, url.pathname);
 	},
 };
