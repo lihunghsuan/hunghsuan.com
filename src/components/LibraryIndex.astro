@@ -129,13 +129,13 @@ const description = t(
 	.library-hero {
 		display: grid;
 		grid-template-columns: minmax(180px, 0.38fr) minmax(0, 1fr);
-		gap: 32px clamp(40px, 8vw, 130px);
-		padding: clamp(70px, 9vw, 130px) clamp(24px, 7vw, 112px);
+		gap: 20px clamp(40px, 8vw, 130px);
+		padding: var(--section-space) var(--gutter);
 		border-bottom: 1px solid var(--line);
 	}
 	.library-kicker, .section-title-group > span, .demo-label {
 		color: var(--accent-text);
-		font-size: 0.6rem;
+		font-size: var(--label-size);
 		font-weight: 850;
 		letter-spacing: 0.17em;
 		text-transform: uppercase;
@@ -154,26 +154,26 @@ const description = t(
 	}
 	.demo-label { display: inline-block; padding: 6px 9px; color: var(--forest-deep); background: var(--acid); }
 	.library-heading h1 { margin: 22px 0 0; font-size: clamp(4.1rem, 10vw, 9.5rem); font-weight: 900; letter-spacing: var(--tracking-display); line-height: .84; }
-	.library-heading > p { max-width: 760px; margin: 38px 0 0; font-family: var(--serif); font-size: clamp(1.08rem, 1.8vw, 1.45rem); line-height: 1.7; }
-	.library-section { padding: clamp(68px, 8vw, 112px) 0 clamp(70px, 9vw, 126px) clamp(24px, 7vw, 112px); border-bottom: 1px solid var(--line); }
-	.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-right: clamp(24px, 7vw, 112px); padding-bottom: 24px; border-bottom: 1px solid var(--line-strong); }
+	.library-heading > p { max-width: 760px; margin: 22px 0 0; font-family: var(--serif); font-size: clamp(1.08rem, 1.8vw, 1.45rem); line-height: 1.7; }
+	.library-section { padding: var(--section-space) 0 var(--section-space) var(--gutter); border-bottom: 1px solid var(--line); }
+	.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-right: var(--gutter); padding-bottom: 24px; border-bottom: 1px solid var(--line-strong); }
 	.section-title-group { display: flex; align-items: center; gap: 18px; }
 	.section-title-group h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 4rem); letter-spacing: var(--tracking-heading); line-height: 1; }
 	.section-title-group p { margin: 8px 0 0; color: var(--muted); font-family: var(--serif); font-size: .9rem; }
 	.section-actions { display: flex; align-items: center; gap: 20px; }
-	.section-actions > a { border-bottom: 1px solid currentColor; font-size: .62rem; font-weight: 850; letter-spacing: .14em; text-decoration: none; white-space: nowrap; }
+	.section-actions > a { border-bottom: 1px solid currentColor; font-size: var(--label-size); font-weight: 850; letter-spacing: .14em; text-decoration: none; white-space: nowrap; }
 	.rail-controls { display: flex; }
 	.rail-controls button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line-strong); color: var(--ink); background: transparent; cursor: pointer; }
 	.rail-controls button + button { border-left: 0; }
 	.rail-controls button:hover, .rail-controls button:focus-visible { color: var(--paper); background: var(--ink); }
-	.library-rail { display: flex; gap: clamp(18px, 2.2vw, 34px); overflow-x: auto; padding: 38px clamp(24px, 7vw, 112px) 18px 0; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+	.library-rail { display: flex; gap: clamp(18px, 2.2vw, 34px); overflow-x: auto; padding: 22px var(--gutter) 18px 0; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
 	.rail-item { flex: 0 0 clamp(210px, 24vw, 330px); scroll-snap-align: start; }
 	.library-rail:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 	@media (max-width: 760px) {
 		.library-hero { grid-template-columns: 1fr; }
 		.library-kicker { padding-top: 0; }
-		.library-heading h1 { font-size: clamp(4rem, 22vw, 7rem); }
-		.section-heading { align-items: start; flex-direction: column; }
+		.library-heading h1 { font-size: clamp(3rem, 16vw, 6rem); }
+		.section-heading { align-items: start; flex-direction: column; gap: 14px; padding-bottom: 16px; }
 		.section-actions { width: 100%; justify-content: space-between; }
 		.rail-item { flex-basis: min(72vw, 270px); }
 	}

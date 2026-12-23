@@ -13,7 +13,7 @@ interface Props {
 	publishedAt?: Date;
 	updatedAt?: Date;
 	draft?: boolean;
-	section?: 'articles' | 'reviews' | 'library';
+	section?: 'articles' | 'reviews' | 'library' | 'ai';
 	socialImagePath?: string;
 	socialImageAlt?: string;
 }
@@ -168,6 +168,9 @@ const structuredData =
 						aria-current={section === 'articles' ? 'page' : undefined}
 					>
 						{t('文章', 'ARTICLES')}
+					</a>
+					<a href={`/${lang}/ai/`} aria-current={section === 'ai' ? 'page' : undefined}>
+						{t('AI 實作', 'AI LAB')}
 					</a>
 					<a
 						href={`/${lang}/library/`}

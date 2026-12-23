@@ -55,13 +55,13 @@ updates.sort((a, b) => b.date.valueOf() - a.date.valueOf());
 		align-items: center;
 		gap: 1rem;
 		padding: 1.25rem 0;
-		border-top: 1px solid var(--line);
-		color: var(--accent-text);
+		border-top: 1px solid var(--content-line);
+		color: var(--acid);
 		text-decoration: none;
-		font-size: .85rem;
+		font-size: .9rem;
 	}
-	time { color: var(--muted); font-variant-numeric: tabular-nums; }
-	strong { color: var(--ink); font-size: 1.1rem; line-height: 1.5; }
+	time { color: var(--content-muted); font-variant-numeric: tabular-nums; }
+	strong { color: var(--content-ink); font-size: 1.1rem; line-height: 1.5; }
 	a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
 	@media (max-width: 700px) {
 		a { grid-template-columns: auto 1fr auto; gap: .6rem 1rem; }

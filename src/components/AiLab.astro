@@ -1,0 +1,138 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+interface Props {
+	lang: 'zh' | 'en';
+}
+
+const { lang } = Astro.props;
+const t = (zh: string, en: string) => lang === 'zh' ? zh : en;
+const title = t('AI 實作', 'AI Lab');
+const description = t(
+	'用自己的照片做出遊戲表情包。挑一個反應，改寫提示詞，再看看我用 ChatGPT 做出的成品。',
+	'Turn a selfie into a gaming sticker. Pick a reaction, adapt the prompt and see what I made with ChatGPT.',
+);
+const reactions = [
+	{
+		image: 'ez-423',
+		label: t('輕鬆拿下', 'Easy win'),
+		direction: t('戴上像素墨鏡，露出得意的笑容，比一個大拇指。旁邊加上亮黃色的「EZ」。', 'Give me pixel sunglasses, a smug grin and a thumbs-up. Add bright yellow “EZ” lettering beside me.'),
+	},
+	{
+		image: 'money-420',
+		label: t('發財了', 'Payday'),
+		direction: t('戴著墨鏡，一手展開一疊鈔票，笑得合不攏嘴。讓幾張鈔票和錢袋 emoji 飛在身旁。', 'Put me in sunglasses, grinning and fanning out a stack of bills. Add a few floating banknotes and a money bag emoji.'),
+	},
+	{
+		image: 'focus-420',
+		label: t('專心對槍', 'Locked in'),
+		direction: t('雙手橫握手機，皺著眉頭專心打遊戲。額頭冒汗，身後加上火焰、準星和「FOCUS」字樣。', 'Show me gripping my phone horizontally, brows furrowed in concentration. Add sweat drops, flames, a crosshair and the word “FOCUS”.'),
+	},
+];
+const intro = t('請以我上傳的照片為參考，保留我的五官和髮型，做一張誇張的遊戲聊天貼圖。', 'Use my uploaded photo as a reference. Keep my facial features and hairstyle recognizable in an exaggerated gaming chat sticker.');
+const format = t('使用手剪拼貼風格，主體加白色粗邊。正方形構圖，背景透明，四周留白，避免裁到人物或文字。', 'Use a cutout collage style with a thick white outline. Make it square with a transparent background and enough margin to keep the subject and lettering intact.');
+const prompt = (direction: string) => [intro, direction, format].join('\n\n');
+---
+<ArticleLayout lang={lang} title={title} description={description} section="ai"
+	canonicalPath={`/${lang}/ai/`} translationPath={`/${lang === 'zh' ? 'en' : 'zh'}/ai/`}>
+	<main>
+		<header class="intro">
+			<h1>{title}</h1>
+			<p>{t('記錄我怎麼用 AI 做圖、試提示詞，還有那些值得留下的成品。', 'My experiments with AI images, the prompts behind them and the results worth keeping.')}</p>
+		</header>
+		<section class="feature" aria-labelledby="case-title">
+			<div class="art">
+				{reactions.map(({ image, label }, i) => (
+					<img src={`/articles/chatgpt-meme-stickers/${image}.webp`} alt={label} hidden={i !== 0} width="420" height="420" />
+				))}
+			</div>
+			<div class="story">
+				<span class="eyebrow">{t('ChatGPT 圖像創作', 'ChatGPT · Image creation')}</span>
+				<h2 id="case-title">{lang === 'zh' ? <>把自己的照片<br />做成遊戲表情包</> : 'From selfie to gaming stickers'}</h2>
+				<p>{t('贏了想得意一下，對槍時又沒空打字。我用一張照片做了九種反應，挑出三張放在這裡。點一下，看看哪張最像你。', 'Sometimes a thumbs-up says it all. I used one photo to make nine reactions. Try three of them here.')}</p>
+				<div class="choices" role="group" aria-label={t('選擇表情', 'Pick a reaction')}>
+					{reactions.map(({label, direction}, i) => (
+						<button aria-pressed={i === 0 ? 'true' : 'false'} data-prompt={prompt(direction)}>{label}</button>
+					))}
+				</div>
+				<a href={`/${lang}/articles/chatgpt-meme-stickers/`}>{t('看完整製作過程與原始提示詞', 'Read the full story and original prompt')} →</a>
+			</div>
+		</section>
+		<section class="editor" aria-labelledby="prompt-title">
+			<div>
+				<h2 id="prompt-title">{t('換你試試', 'Try it yourself')}</h2>
+				<p>{t('這是改寫成單張貼圖的提示詞。選擇上方表情後，可以直接改寫，再複製到 ChatGPT，附上自己的照片。', 'These prompts are adapted for a single sticker. Pick a reaction above, edit the text and paste it into ChatGPT with your photo.')}</p>
+			</div>
+			<div>
+				<label for="prompt">{t('貼圖提示詞', 'Sticker prompt')}</label>
+				<textarea id="prompt" rows="8">{prompt(reactions[0].direction)}</textarea>
+				<div class="actions">
+					<button id="copy" data-ok={t('已複製', 'Copied')} data-fallback={t('已選取文字，請手動複製', 'Text selected. Copy it manually.')}>{t('複製提示詞', 'Copy prompt')}</button>
+					<span role="status"></span>
+				</div>
+			</div>
+		</section>
+	</main>
+</ArticleLayout>
+<script>
+	const input = document.querySelector<HTMLTextAreaElement>('#prompt')!;
+	const choices = document.querySelectorAll<HTMLButtonElement>('[data-prompt]');
+	const images = document.querySelectorAll<HTMLImageElement>('.art img');
+	const copy = document.querySelector<HTMLButtonElement>('#copy')!;
+	const status = document.querySelector<HTMLElement>('.actions [role=status]')!;
+	let selected = 0;
+	const drafts = Array.from(choices, button => button.dataset.prompt!);
+	choices.forEach((button, index) => {
+		button.addEventListener('click', () => {
+			drafts[selected] = input.value;
+			selected = index;
+			choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));
+			images.forEach((image, i) => image.hidden = i !== index);
+			input.value = drafts[index];
+			status.textContent = '';
+		});
+	});
+	input.addEventListener('input', () => { status.textContent = ''; });
+	copy.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(input.value);
+			status.textContent = copy.dataset.ok!;
+		} catch {
+			input.select();
+			status.textContent = copy.dataset.fallback!;
+		}
+	});
+</script>
+<style>
+	main { padding: var(--section-space) var(--gutter); }
+	.intro, .feature, .editor { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
+	h1, h2, p { margin: 0; }
+	h1 { font-size: clamp(4rem, 8vw, 8rem); letter-spacing: -.045em; line-height: 1.05; }
+	p { max-width: 34em; font-size: 1.05rem; line-height: 1.8; color: var(--muted); text-wrap: pretty; }
+	.feature, .editor { margin-top: clamp(32px, 4vw, 64px); padding-top: clamp(32px, 4vw, 64px); border-top: 1px solid var(--line-strong); }
+	.art {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 1.23;
+		background-color: #18372d;
+		background-image: radial-gradient(#f1eee533 1px, transparent 1px);
+		background-size: 18px 18px;
+	}
+	.art img { width: 72%; height: auto; aspect-ratio: 1; object-fit: contain; transform: rotate(-5deg); }
+	.art img[hidden] { display: none; }
+	.eyebrow, label { font-size: .875rem; letter-spacing: .09em; color: var(--accent-text); font-weight: 750; }
+	h2 { font-size: clamp(2rem, 3.5vw, 3.8rem); letter-spacing: -.025em; line-height: 1.14; margin: 16px 0; text-wrap: balance; }
+	.choices, .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; align-items: center; }
+	button { min-height: 44px; padding: 10px 16px; font: inherit; font-weight: 650; font-size: .9rem; color: inherit; background: transparent; border: 1px solid var(--line-strong); cursor: pointer; }
+	button:hover { border-color: currentColor; }
+	button[aria-pressed=true], #copy { background: var(--forest); color: var(--acid); }
+	a { font-size: .92rem; font-weight: 650; text-underline-offset: 5px; }
+	.editor { align-items: start; grid-template-columns: 2fr 3fr; }
+	textarea { display: block; width: 100%; min-height: 14rem; margin-top: 12px; padding: 18px; border: 1px solid var(--line-strong); background: var(--paper); color: inherit; font: inherit; line-height: 1.65; resize: vertical; }
+	.actions { margin: 12px 0 0; font-size: .86rem; }
+	@media (max-width: 760px) {
+		.intro, .feature, .editor { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+		.choices { gap: 6px; }
+		button { padding-inline: 8px; }
+	}
+</style>

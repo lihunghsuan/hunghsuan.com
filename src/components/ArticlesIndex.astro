@@ -100,8 +100,8 @@ const description = t(
 	.articles-hero {
 		display: grid;
 		grid-template-columns: minmax(0, 0.45fr) minmax(0, 1.1fr);
-		gap: 32px clamp(40px, 8vw, 130px);
-		padding: clamp(76px, 10vw, 148px) clamp(24px, 7vw, 112px);
+		gap: 20px clamp(40px, 8vw, 130px);
+		padding: var(--section-space) var(--gutter);
 		border-bottom: 1px solid var(--line);
 	}
 
@@ -112,7 +112,7 @@ const description = t(
 		gap: 16px;
 		padding-top: 14px;
 		color: var(--accent-text);
-		font-size: 0.6rem;
+		font-size: var(--label-size);
 		font-weight: 850;
 		letter-spacing: 0.2em;
 	}
@@ -131,10 +131,10 @@ const description = t(
 
 	.articles-hero h1 {
 		margin: 0;
-		font-size: clamp(3.8rem, 9vw, 9rem);
+		font-size: clamp(2.7rem, 9vw, 8rem);
 		font-weight: 900;
 		letter-spacing: var(--tracking-display);
-		line-height: 0.84;
+		line-height: 1.04;
 	}
 
 	.articles-hero p {
@@ -147,7 +147,7 @@ const description = t(
 	}
 
 	.articles-section {
-		padding: clamp(72px, 9vw, 130px) clamp(24px, 7vw, 112px);
+		padding: var(--section-space) var(--gutter);
 	}
 
 	.articles-section-heading {
@@ -167,7 +167,7 @@ const description = t(
 
 	.articles-section-heading > span {
 		font-family: var(--serif);
-		font-size: 0.82rem;
+		font-size: .875rem;
 		font-style: italic;
 	}
 
@@ -195,7 +195,7 @@ const description = t(
 		flex-wrap: wrap;
 		gap: 10px 18px;
 		color: var(--accent-text);
-		font-size: 0.58rem;
+		font-size: var(--label-size);
 		font-weight: 850;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
@@ -218,6 +218,7 @@ const description = t(
 
 	.article-card p {
 		max-width: 680px;
+		line-height: 1.65;
 		margin: 0;
 		color: var(--muted);
 	}
@@ -254,7 +255,7 @@ const description = t(
 		display: inline-block;
 		margin-top: 26px;
 		color: var(--accent-text);
-		font-size: 0.65rem;
+		font-size: var(--label-size);
 		font-weight: 850;
 		letter-spacing: 0.13em;
 		text-underline-offset: 5px;
@@ -267,10 +268,12 @@ const description = t(
 
 		.articles-hero p {
 			grid-column: 1;
+			margin-top: 0;
 		}
 
 		.article-card {
-			grid-template-columns: 1fr auto;
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 12px;
 		}
 
 		.article-card-index {
