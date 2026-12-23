@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+	lang: 'zh' | 'en';
+}
+
+const { lang } = Astro.props;
+const t = (zh: string, en: string) => lang === 'zh' ? zh : en;
+const articles = await getCollection('articles', ({ data }) => data.lang === lang && !data.draft);
+const library = await getCollection('library', ({ data }) => data.lang === lang && !data.demo);
+const latest = articles.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())[0]?.data;
+library.sort((a, b) =>
+	b.data.addedAt.valueOf() - a.data.addedAt.valueOf() ||
+	(a.data.listOrder ?? Infinity) - (b.data.listOrder ?? Infinity)
+);
+const updates = [];
+if (latest) {
+	updates.push({
+		label: t('最新文章', 'Latest article'),
+		title: latest.title,
+		date: latest.publishedAt,
+		url: `/${lang}/articles/${latest.articleSlug}/`,
+	});
+}
+for (const kind of ['games', 'music'] as const) {
+	const item = library.find(({ data }) => data.kind === kind)?.data;
+	if (!item) continue;
+	updates.push({
+		label: kind === 'games' ? t('新收藏的遊戲', 'Game added') : t('新收藏的音樂', 'Music added'),
+		title: kind === 'music' ? `${item.title} · ${item.creator}` : item.title,
+		date: item.addedAt,
+		url: `/${lang}/library/${kind}/#${item.librarySlug}`,
+	});
+}
+updates.sort((a, b) => b.date.valueOf() - a.date.valueOf());
+---
+{updates.length > 0 && (
+	<section aria-labelledby="recent-title">
+		<div class="featured-heading"><h3 id="recent-title">{t('最近更新', 'Recent updates')}</h3></div>
+		{updates.map(({ label, title, url, date }) => (
+			<a href={url}>
+				<time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time>
+				<span>{label}</span>
+				<strong>{title}</strong>
+				<span aria-hidden="true">→</span>
+			</a>
+		))}
+	</section>
+)}
+<style>
+	a {
+		display: grid;
+		grid-template-columns: 7rem 9rem 1fr auto;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--line);
+		color: var(--accent-text);
+		text-decoration: none;
+		font-size: .85rem;
+	}
+	time { color: var(--muted); font-variant-numeric: tabular-nums; }
+	strong { color: var(--ink); font-size: 1.1rem; line-height: 1.5; }
+	a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+	@media (max-width: 700px) {
+		a { grid-template-columns: auto 1fr auto; gap: .6rem 1rem; }
+		strong { grid-column: 1 / 3; }
+	}
+</style>

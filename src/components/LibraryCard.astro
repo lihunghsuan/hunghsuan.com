@@ -67,8 +67,23 @@ const cardLabel = cardHref
 		{data.kind === 'music' && data.progress && <span class="progress">{data.progress}</span>}
 	</div>
 </CardTag>
+{data.detailPath && (
+	<div class="review-links">
+		<a href={data.detailPath}>{t('閱讀我的影評', 'Read my review')} →</a>
+		{data.externalUrl && <a href={data.externalUrl} target="_blank" rel="noreferrer">IMDb ↗</a>}
+	</div>
+)}
 
 <style>
+	.review-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 12px;
+		font-size: .85rem;
+	}
+	.review-links a { color: var(--accent-text); text-underline-offset: 4px; }
+
 	.library-card {
 		display: block;
 		color: inherit;

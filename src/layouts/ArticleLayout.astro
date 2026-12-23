@@ -1,4 +1,5 @@
 ---
+import CurrentYear from '../components/CurrentYear.astro';
 import '../styles/global.css';
 import ScrollReveal from '../components/ScrollReveal.astro';
 
@@ -216,7 +217,7 @@ const structuredData =
 			<slot />
 
 			<footer class="site-footer">
-				<span>© 2026 HUNGHSUAN</span>
+				<span>© <CurrentYear /> HUNGHSUAN</span>
 				<span>{t('以 Astro 製作', 'BUILT WITH ASTRO')}</span>
 				<a href={`/${lang}/`}>{t('返回首頁', 'BACK HOME')} →</a>
 			</footer>

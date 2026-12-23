@@ -13,6 +13,7 @@ addedAt: 2026-09-03
 status: watching
 coverTheme: violet
 coverImage: https://m.media-amazon.com/images/M/MV5BZWI4OTVkNDgtOTBmMC00M2I3LTk3NTctOWY3NmRkODIxMDViXkEyXkFqcGc@._V1_QL75_UX600_.jpg
+detailPath: /zh/articles/re-zero-season-4/
 externalUrl: https://www.imdb.com/title/tt5607616/
 watchedSeasons: "看過：第 1–4 季"
 demo: false

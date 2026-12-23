@@ -80,7 +80,7 @@ const songEntries = category === 'music'
 
 					<div class="music-view" role="tabpanel" data-view-panel="recent">
 						<div class="category-grid">
-							{entries.map((entry, index) => <div class="category-item" data-reveal style={`--reveal-delay: ${(index % 4) * 60}ms;`}><LibraryCard entry={entry} lang={lang} /></div>)}
+							{entries.map((entry, index) => <div id={entry.data.librarySlug} class="category-item" data-reveal style={`--reveal-delay: ${(index % 4) * 60}ms;`}><LibraryCard entry={entry} lang={lang} /></div>)}
 						</div>
 					</div>
 
@@ -138,7 +138,7 @@ const songEntries = category === 'music'
 					</div>
 				</>
 			) : category === 'games' ? (
-				<div class="category-grid">{entries.map((entry) => <div class="category-item"><LibraryCard entry={entry} lang={lang} /></div>)}</div>
+				<div class="category-grid">{entries.map((entry) => <div id={entry.data.librarySlug} class="category-item"><LibraryCard entry={entry} lang={lang} /></div>)}</div>
 			) : (
 				<WatchLibrary entries={entries} lang={lang} />
 			)}

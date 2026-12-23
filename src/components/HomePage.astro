@@ -1,4 +1,6 @@
 ---
+import CurrentYear from './CurrentYear.astro';
+import RecentUpdates from './RecentUpdates.astro';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.png';
 import ScrollReveal from './ScrollReveal.astro';
@@ -330,10 +332,10 @@ const featuredVideos = [
 							/>
 							<div class="portrait-caption">
 								<span>HUNGHSUAN</span>
-								<span>CANTON · 2026</span>
+								<span>CANTON · <CurrentYear /></span>
 							</div>
 						</div>
-						<p class="vertical-note" aria-hidden="true">PERSONAL ARCHIVE — 2026</p>
+						<p class="vertical-note" aria-hidden="true">PERSONAL ARCHIVE — <CurrentYear /></p>
 					</div>
 
 					<div class="scroll-cue" aria-hidden="true">
@@ -444,6 +446,8 @@ const featuredVideos = [
 							))
 						}
 					</div>
+
+					<RecentUpdates lang={lang} />
 
 					<div class="featured-heading" data-reveal>
 						<div>
@@ -571,7 +575,7 @@ const featuredVideos = [
 			</main>
 
 			<footer class="site-footer">
-				<span>© 2026 HUNGHSUAN</span>
+				<span>© <CurrentYear /> HUNGHSUAN</span>
 				<span>{t('以 Astro 製作', 'BUILT WITH ASTRO')}</span>
 				<a href="#top" aria-label={t('回到頁首', 'Back to top')}>↑ TOP</a>
 			</footer>
