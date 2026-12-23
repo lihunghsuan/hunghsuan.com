@@ -18,9 +18,9 @@ featured: false
 
 <figure class="article-figure article-screenshot" style="max-width: 420px">
 
-![App Store 中沒有廣告標記的 ChatGPT 搜尋結果，開發者為 OpenAI OpCo, LLC，右側顯示 Open](../../../assets/how-to-subscribe-to-chatgpt/app-store-chatgpt-open.webp)
+![App Store 裡的 ChatGPT 搜尋結果，開發者為 OpenAI OpCo, LLC，右側顯示 Open](../../../assets/how-to-subscribe-to-chatgpt/app-store-chatgpt-open.webp)
 
-  <figcaption>這是搜尋結果中沒有「Ad」標記的 ChatGPT，開發者是 OpenAI OpCo, LLC。截圖時我已經安裝好 App，所以右側顯示「Open」（開啟）。這張圖只示範如何辨認 App，並非下載確認畫面。</figcaption>
+  <figcaption>ChatGPT 的開發者是 OpenAI OpCo, LLC。截圖時我已經安裝好 ChatGPT，所以右側顯示「Open」（開啟）。</figcaption>
 </figure>
 
 ## 2. 購買 Apple 禮品卡
